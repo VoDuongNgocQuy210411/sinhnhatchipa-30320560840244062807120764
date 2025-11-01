@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="website icon" href="ỏoooo.jpg">
+    <title>Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax -->
+    <script>
+        MathJax = {
+            tex: {inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']]},
+            chtml: {scale: 1.0, matchFontHeight: false},
+            startup: {ready: () => MathJax.startup.defaultReady()}
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff9a9e;
+            --accent: #a8edea;
+            --dark: #2d3748;
+            --success: #48bb78;
+            --warning: #ed8936;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #a1c4fd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #fff;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        #start-button {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            font-family: 'Fredoka One', cursive;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 10px 40px rgba(255,154,158,0.5); }
+            100% { box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        }
+        #start-button:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+
+        #quiz-container, #result, #congrats {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #timer {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #e53e3e;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        #question {
+            font-size: 1.25em;
+            line-height: 2.2;
+            color: var(--dark);
+            text-align: center;
+            margin: 0 auto 30px;
+            max-width: 100%;
+            padding: 20px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: block !important;
+        }
+        #question strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            color: #e53e3e;
+        }
+        .mjx-math { 
+            display: inline-block !important; 
+            vertical-align: middle !important;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 18px 22px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            height: 100%; width: 0;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            transition: width 0.3s ease;
+            z-index: 0;
+        }
+        .option:hover::before { width: 100%; }
+        .option input {
+            position: relative;
+            z-index: 2;
+            margin-right: 15px;
+            transform: scale(1.2);
+            accent-color: var(--primary);
+        }
+        .option label {
+            position: relative;
+            z-index: 2;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: var(--dark) !important;
+            cursor: pointer;
+            flex: 1;
+            line-height: 1.5;
+        }
+        .option:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        #submit {
+            background: linear-gradient(45deg, var(--success), #68d391);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 10px 30px rgba(72,187,120,0.3);
+            transition: all 0.3s ease;
+            font-family: 'Fredoka One', cursive;
+        }
+        #submit:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(72,187,120,0.4); }
+
+        #congrats h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            animation: rainbow 3s linear infinite;
+        }
+        @keyframes rainbow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+
+        #congrats-message { font-size: 1.4em; margin-bottom: 30px; font-weight: 600; line-height: 1.6; }
+        #next-link {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-family: 'Fredoka One', cursive;
+        }
+        #next-link:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+
+        .hidden { display: none !important; }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+
+        @media (max-width: 768px) {
+            #quiz-container, #result, #congrats { padding: 20px; }
+            h1 { font-size: 2em; }
+            #question { font-size: 1.1em; line-height: 2; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Trò chơi để lấy được quà chính</h1>
+    <button id="start-button">Bắt Đầu Thử Thách!</button>
+    
+    <div id="quiz-container" class="hidden">
+        <div id="timer">Thời gian còn lại: 60:00</div>
+        <div class="progress-container"><div id="progress-bar" class="progress-bar"></div></div>
+        <div id="question"></div>
+        <div id="options" class="options-container"></div>
+        <button id="submit" class="hidden">Nộp Bài & Sang Câu Sau!</button>
+    </div>
+    
+    <div id="result" class="hidden"></div>
+    
+    <div id="congrats" class="hidden">
+        <h2>CHÚC MỪNG! CHỊ ĐÃ HOÀN THÀNH!</h2>
+        <p id="congrats-message">CHị quá là giỏi khi làm xong được cái này luôn ấy tại cho cx mấy câu hơi ác ^^! Giờ hãy tiếp tục khám phả nốt món quà đặc biệt mà em chuẩn bị dành tặng riêng cho chi hé!</p>
+        <a id="next-link" href="login.html" target="_blank">Nhấn vào đây để bắt đầu nhận quà bất ngờ ^^ !</a>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ĐÃ THÊM defer → CHẠY SAU KHI DOM LOAD XONG -->
+    <script defer>
+        const questions = [
+            // === 19 CÂU ĐÃ ĐƯỢC THÊM ĐỦ TRONG PHIÊN BẢN TRƯỚC ===
+            { question: "Cho tam giác \\(ABC\\) vuông tại \\(A\\). Biết cạnh \\(AB = 9\\) cm và cạnh huyền \\(BC = 15\\) cm. Giá trị của \\(\\cos B\\) là:", options: ["A. \\(\\frac{4}{5}\\)", "B. \\(\\frac{3}{5}\\)", "C. \\(\\frac{4}{3}\\)", "D. \\(\\frac{3}{4}\\)"], correct: "B. \\(\\frac{3}{5}\\)" },
+            { question: "Cho \\(\\tan \\alpha = 2\\) (\\(0^\\circ < \\alpha < 90^\\circ\\)). Giá trị của \\(\\sin \\alpha\\) là:", options: ["A. \\(\\frac{1}{\\sqrt{5}}\\)", "B. \\(\\frac{2}{\\sqrt{5}}\\)", "C. \\(\\sqrt{5}\\)", "D. \\(\\frac{2}{3}\\)"], correct: "B. \\(\\frac{2}{\\sqrt{5}}\\)" },
+            { question: "Rút gọn biểu thức \\(P = \\sin^2 \\alpha + \\cos^2 \\alpha - \\tan 45^\\circ\\) ta được kết quả là:", options: ["A. 2", "B. 0", "C. 1", "D. -1"], correct: "B. 0" },
+            { question: "Trên bảng ta viết 10 dấu cộng và 15 dấu trừ tại các vị trí bất kỳ. Ta thực hiện xóa 2 dấu bất kỳ trong đó và viết vào đó 1 dấu cộng nếu xóa 2 dấu giống nhau và 1 dấu trừ nếu xóa 2 dấu khác nhau. Hỏi trên bảng còn lại dấu gì nếu ta thực hiện thao tác trên 24 lần?", options: ["A. dấu -", "B. dấu +", "C. không tồn tại dấu nào hết", "D. dấu + và -"], correct: "A. dấu -" },
+            { question: "Một chiếc thang dài 5 m dựa vào tường. Biết góc tạo bởi chân thang và mặt đất là \\(60^\\circ\\). Chiều cao của thang đạt được trên tường là bao nhiêu?", options: ["A. 2,5 m", "B. \\(5\\sqrt{3}\\) m", "C. \\(2,5\\sqrt{3}\\) m", "D. \\(5\\sqrt{2}\\) m"], correct: "C. \\(2,5\\sqrt{3}\\) m" },
+            { question: "Nghiệm \\((x; y)\\) của hệ phương trình \\(\\begin{cases} 2x + 5y = 1 \\\\ 3x - 2y = 11 \\end{cases}\\) là:", options: ["A. \\((3; -1)\\)", "B. \\((-1; 3)\\)", "C. \\((1; 3)\\)", "D. \\((3; 1)\\)"], correct: "A. \\((3; -1)\\)" },
+            { question: "Một chiếc xe ô tô đi từ tỉnh A đến tỉnh B hết 3 giờ. Nếu xe tăng tốc thêm 5 km/h thì thời gian đi chỉ còn 2 giờ 48 phút. Quãng đường từ A đến B là:", options: ["A. 300 km", "B. 350 km", "C. 420 km", "D. 400 km"], correct: "C. 420 km" },
+            { question: "Hai đội công nhân cùng làm chung một công việc và hoàn thành trong 12 giờ. Nếu làm riêng thì đội thứ nhất làm nhanh hơn đội thứ hai là 10 giờ. Hỏi nếu làm riêng thì đội thứ nhất hoàn thành công việc trong bao lâu?", options: ["A. 20 giờ", "B. 25 giờ", "C. 30 giờ", "D. 35 giờ"], correct: "A. 20 giờ" },
+            { question: "Một tờ giấy bị cắt nhỏ thành 6 mảnh hoặc 11 mảnh. Các mảnh nhận được lại có thể chọn để cắt (thành 6 mảnh hoặc 11 mảnh nhỏ hơn) ... Cứ như vậy ta có thể nhận được 2005 mảnh cắt không ? ", options: ["A. có", "B. không", "C. đáp án D", "D. đáp án C"], correct: "B. không" },
+            { question: "Trục căn thức ở mẫu của biểu thức \\(B = \\frac{\\sqrt{3} + \\sqrt{2}}{\\sqrt{3} - \\sqrt{2}}\\) ta được kết quả là:", options: ["A. 1", "B. 5", "C. \\(5 + 2\\sqrt{6}\\)", "D. \\(5 - 2\\sqrt{6}\\)"], correct: "C. \\(5 + 2\\sqrt{6}\\)" },
+            { question: "Trục căn thức ở mẫu của biểu thức \\(C = \\frac{1}{x + \\sqrt{x}}\\) (với \\(x > 0\\)) ta được kết quả là:", options: ["A. \\(\\frac{1 - \\sqrt{x}}{x}\\)", "B. \\(\\frac{\\sqrt{x} - 1}{x}\\)", "C. \\(\\frac{1 - \\sqrt{x}}{x^2}\\)", "D. \\(\\frac{\\sqrt{x}(\\sqrt{x} - 1)}{x}\\)"], correct: "B. \\(\\frac{\\sqrt{x} - 1}{x}\\)" },
+            { question: "Giá trị của biểu thức \\(D = \\frac{2}{\\sqrt{3} + 1} - \\frac{2}{\\sqrt{3} - 1}\\) là:", options: ["A. -2", "B. 2", "C. \\(2\\sqrt{3}\\)", "D. \\(-2\\sqrt{3}\\)"], correct: "A. -2" },
+            { question: `Đoạn văn 1: The Invention of the Telephone The telephone, an apparatus for transmitting sound, typically speech, over long distances, was officially patented by Alexander Graham Bell in 1876. However, the history of the device is complex. While Bell is widely credited, the Italian inventor Antonio Meucci had developed a similar device, the 'teletrofono,' much earlier. Due to financial difficulties, Meucci could not afford the patent application, only a caveat (a notice of intent to file), which expired. Bell's work, which built upon various experiments in acoustics and electricity, eventually led to the commercial success and global adoption of the technology, fundamentally changing communication forever.<br><br>What prevented Antonio Meucci from receiving official credit for the invention of the telephone during his lifetime?`, options: ["A. He sold his invention to Bell.", "B. He did not have a working prototype...", "C. He lacked the financial resources to secure the full patent.", "D. His device was technologically inferior..."], correct: "C. He lacked the financial resources to secure the full patent." },
+            { question: `Đoạn văn 2: The Significance of Coral Reefs Coral reefs are often called the "rainforests of the sea" because of the immense biodiversity they support. Although they cover less than one percent of the ocean floor, they are home to over twenty-five percent of all marine fish species. Besides providing habitat for marine life, they also play a crucial role in protecting coastlines from erosion and storm surges. However, due to rising sea temperatures and ocean acidification, many coral reef systems around the world are facing severe threats, including mass bleaching events.<br><What percentage of marine fish species depend on coral reefs for habitat?`, options: ["A. Exactly one percent.", "B. Less than one percent.", "C. More than twenty-five percent.", "D. Over twenty-five percent."], correct: "D. Over twenty-five percent." },
+            { question: `Đoạn văn 3: Artificial Intelligence in Healthcare Artificial Intelligence (AI) is rapidly transforming the field of healthcare. Machine learning algorithms can analyze vast amounts of patient data—including medical images, lab results, and genomic sequences—to assist physicians in making more accurate diagnoses. For example, AI can detect subtle signs of disease in X-rays or CT scans that a human eye might miss. Furthermore, AI is being used to predict patient risk, personalize treatment plans, and even speed up the discovery of new drugs. Despite its potential, the implementation of AI requires careful regulation and ethical consideration regarding data privacy.<br><br>The word "implementation" in this context is closest in meaning to:`, options: ["A. theoretical study", "B. financial investment", "C. putting into effect", "D. stopping its use"], correct: "C. putting into effect" },
+            { question: `Đoạn văn 4:   A number of factors related to the voice reveal the personality of the speaker. The first is the broad area of communication, which includes imparting information by use of language, communicating with a group or an individual and specialized communication through performance. A person conveys thoughts and ideas through choice of words, by a tone of voice that is pleasant or unpleasant, gentle or harsh, by the rhythm that is inherent within the language itself, and by speech rhythms that are flowing and regular or uneven and hesitant, and finally, by the pitch and melody of the utterance. When speaking before a group, a person's tone may indicate uncertainty or fright, confidence or calm. At interpersonal levels, the tone may reflect ideas and feelings over and above the words chosen, or may believe them. Here, the participant's tone can consciously or unconsciously reflect intuitive sympathy or antipathy, lack of concern or interest, fatigue, anxiety, enthusiasm or excitement, all of which are usually discernible by the acute listener. Public performance is a manner of communication that is highly specialized with its own techniques for obtaining effects by voice and /or gesture. The motivation derived from the text, and in the case of singing, the music, in combination with the performers skills, personality, and ability to create empathy will determine the success of artistic, political, or pedagogic communication.
+   Second, the voice gives psychological clues to a person's self-image, perception of others, and emotional health. Self-image can be indicated by a tone of voice that is confident, pretentious, shy, aggressive, outgoing, or exuberant, to name only a few personality traits. Also the sound may give a clue to the facade or mask of that person, for example, a shy person hiding behind an overconfident front.
+   How a speaker perceives the listener’s receptiveness, interest, or sympathy in any given conversation can drastically alter the tone of presentation, by encouraging or discouraging the speaker. Emotional health is evidenced in the voice by free and melodic sounds of the happy, by constricted and harsh sound of the angry, and by dull and lethargic qualities of the depressed.
+.<br><br>The word “Here” in the passage refers to__________.`, options: ["A. interpersonal interaction ", "B. the tone ", "C. ideas and feelings ", "D. words chosen"], correct: "A. interpersonal interaction " },
+            { question: `Hai bạn Q và A cùng chơi với nhau 1 trò chơi, bạn thắng sẽ được hai diểm, thua sẽ không có điểm, nếu hòa thì mỗi bạn 1 điểm, hỏi có xảy ra trường hợp bạn A được 211 điểm và bạn Q được 2104 điểm hay không?`, options: ["A. có", "B. không", "C. đáp án D", "D. đáp án C"], correct: "B. không" },
+            { question: `AM-GM nếu không hiểu là bất đẳng thức thì ta sẽ hiểu nó là gì?`, options: ["A. cookie", "B. bánh quy cosy", "C. cả hai đáp án trên", "D. không đáp án nào đúng"], correct: "C. cả hai đáp án trên" },
+            { question: `Theo cá nhân bạn thì bạn hiểu cookie nghĩa là gì?`, options: ["A. TẤT CẢ CÁC ĐÁP ÁN DƯỚI", "B. Bánh quy", "C. Ánh Quy", "D. Người làm web này và người đọc câu hỏi này"], correct: "A. TẤT CẢ CÁC ĐÁP ÁN DƯỚI" }
+        ];
+
+        let currentQuestion = 0, score = 0, timeLeft = 2280, timerInterval;
+        const els = {
+            startBtn: document.getElementById('start-button'),
+            quiz: document.getElementById('quiz-container'),
+            question: document.getElementById('question'),
+            options: document.getElementById('options'),
+            submit: document.getElementById('submit'),
+            timer: document.getElementById('timer'),
+            progress: document.getElementById('progress-bar'),
+            result: document.getElementById('result'),
+            congrats: document.getElementById('congrats')
+        };
+
+        // BẤM BẮT ĐẦU HOẠT ĐỘNG NGAY
+        els.startBtn.onclick = startQuiz;
+        els.submit.onclick = submitAnswer;
+
+        function startQuiz() {
+            els.startBtn.classList.add('hidden');
+            els.quiz.classList.remove('hidden');
+            els.submit.classList.remove('hidden');
+            currentQuestion = 0; score = 0;
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+                const s = String(timeLeft % 60).padStart(2, '0');
+                els.timer.textContent = `Thời gian còn lại: ${m}:${s}`;
+                if (timeLeft <= 0) endQuiz();
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            els.question.innerHTML = `<strong>Câu ${currentQuestion + 1}/19:</strong> ${q.question}`;
+            els.options.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `<input type="radio" id="opt${i}" name="answer" value="${opt}"><label for="opt${i}">${opt}</label>`;
+                els.options.appendChild(div);
+            });
+
+            setTimeout(() => {
+                if (window.MathJax?.typesetPromise) {
+                    MathJax.typesetPromise([els.question, els.options]).catch(() => {});
+                }
+            }, 50);
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const percent = ((currentQuestion + 1) / questions.length) * 100;
+            els.progress.style.width = percent + '%';
+        }
+
+        function submitAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (!selected) {
+                els.options.style.animation = 'shake 0.5s';
+                setTimeout(() => els.options.style.animation = '', 500);
+                alert('Vui lòng chọn đáp án!');
+                return;
+            }
+            if (selected.value === questions[currentQuestion].correct) score++;
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                els.quiz.style.opacity = '0.7';
+                setTimeout(() => { loadQuestion(); els.quiz.style.opacity = '1'; }, 300);
+            } else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            els.quiz.classList.add('hidden');
+            if (score === 19) {
+                launchConfetti();
+                els.congrats.classList.remove('hidden');
+            } else {
+                els.result.innerHTML = `Bạn đúng ${score}/19 câu. Cố lên lần sau nhé!`;
+                els.result.classList.remove('hidden');
+            }
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const confetti = Array.from({length: 200}, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 6 + 2,
+                color: `hsl(${Math.random()*360},100%,70%)`,
+                speed: Math.random() * 5 + 2
+            }));
+            function draw() {
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                confetti.forEach(p => {
+                    p.y += p.speed;
+                    if (p.y > canvas.height) p.y = -10;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.r, p.r);
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+            setTimeout(() => canvas.style.display = 'none', 5000);
+        }
+
+        window.addEventListener('resize', () => {
+            const c = document.getElementById('confetti-canvas');
+            if (c.style.display !== 'none') {
+                c.width = window.innerWidth;
+                c.height = window.innerHeight;
+            }
+        });
+    </script>
+</body>
+</html>

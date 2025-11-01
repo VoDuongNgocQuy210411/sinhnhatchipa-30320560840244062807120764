@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAPPY BIRTHDAY!</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.22.9/babel.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="website icon" href="P.A.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ff6b6b, #ffb3b3, #ffe6e6);
+      font-family: cursive;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    h1, h3 {
+      font-family: 'Dancing Script', cursive;
+    }
+    .bg-sparkle {
+      position: fixed;
+      width: 25px;
+      height: 25px;
+      background: radial-gradient(circle, rgba(255,255,255,0.9), transparent);
+      border-radius: 50%;
+      animation: bgSparkle 1.8s ease-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes bgSparkle {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    #fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 70px;
+      height: 90px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: float 4s infinite ease-in-out, sway 2s infinite ease-in-out;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    }
+    .balloon:hover {
+      transform: scale(1.2) rotate(10deg);
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-100vh); }
+    }
+    @keyframes sway {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .popped {
+      animation: pop 0.5s forwards;
+    }
+    @keyframes pop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(2); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    .balloon-confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: hsl(var(--hue), 100%, 50%);
+      animation: balloonConfetti 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes balloonConfetti {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; }
+    }
+    .animate-jelly {
+      animation: jelly 0.8s ease;
+    }
+    @keyframes jelly {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.3, 0.7); }
+      40% { transform: scale(0.7, 1.3); }
+      50% { transform: scale(1.2, 0.8); }
+      65% { transform: scale(0.9, 1.1); }
+      75% { transform: scale(1.1, 0.9); }
+      100% { transform: scale(1, 1); }
+    }
+    .wish-container {
+      transition: all 0.5s ease;
+      position: relative;
+      outline: none;
+      border: none;
+      box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+    }
+    .wish-transition-0 {
+      animation: wishChange0 1s ease;
+    }
+    .wish-transition-1 {
+      animation: wishChange1 1.2s ease;
+    }
+    .wish-transition-2 {
+      animation: wishChange2 1.2s ease;
+    }
+    .wish-transition-3 {
+      animation: wishChange3 1.2s ease;
+    }
+    .wish-transition-4 {
+      animation: wishChange4 1.2s ease;
+    }
+    .wish-transition-5 {
+      animation: wishChange5 1.5s ease;
+    }
+    @keyframes wishChange0 {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+      50% { transform: scale(1.4) rotate(15deg); opacity: 0; filter: brightness(1.5); }
+      51% { transform: scale(0.6) rotate(-15deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange1 {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; filter: brightness(1); }
+      50% { transform: translateX(-100px) rotate(-20deg); opacity: 0; filter: brightness(1.8); }
+      51% { transform: translateX(100px) rotate(20deg); opacity: 0; }
+      100% { transform: translateX(0) rotate(0deg); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange2 {
+      0% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+      50% { transform: scale(0.5) translateY(80px); opacity: 0; filter: brightness(1.8); }
+      51% { transform: scale(1.5) translateY(-80px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange3 {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; filter: brightness(1); }
+      50% { transform: rotateY(180deg) scale(0.7); opacity: 0; filter: brightness(1.8); }
+      51% { transform: rotateY(-180deg) scale(1.3); opacity: 0; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange4 {
+      0% { transform: skew(0deg) translate(0); opacity: 1; filter: brightness(1); }
+      50% { transform: skew(20deg) translateX(50px); opacity: 0; filter: brightness(1.8); }
+      51% { transform: skew(-20deg) translateX(-50px); opacity: 0; }
+      100% { transform: skew(0deg) translate(0); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange5 {
+      0% { transform: scale(0.5) rotate(-15deg) translateY(50px); opacity: 0; filter: brightness(0.5); box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+      50% { transform: scale(1.5) rotate(10deg) translateY(-20px); opacity: 1; filter: brightness(2); box-shadow: 0 0 50px rgba(255, 215, 0, 1); }
+      75% { transform: scale(1.2) rotate(-5deg) translateY(10px); }
+      100% { transform: scale(1) rotate(0deg) translateY(0); opacity: 1; filter: brightness(1); box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+    }
+    .sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes sparkle {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(4) rotate(360deg); opacity: 0; }
+    }
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: hsl(var(--hue), 100%, 50%);
+      animation: confettiFall 3s ease-out forwards;
+      pointer-events: none;
+      border-radius: 3px;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(1080deg); opacity: 0; }
+    }
+    .soft-shadow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(255, 182, 193, 0.3);
+      pointer-events: none;
+      animation: softPulse 2s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0% { box-shadow: 0 4px 20px rgba(255, 182, 193, 0.3); }
+      50% { box-shadow: 0 6px 25px rgba(255, 182, 193, 0.4); }
+      100% { box-shadow: 0 4px 20px rgba(255, 182, 193, 0.3); }
+    }
+    .glow-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+      pointer-events: none;
+      animation: glowPulse 1.5s ease-out;
+    }
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(255, 105, 180, 0.8); }
+      100% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.4); }
+    }
+    .title-glow {
+      color: #ffffff;
+      text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.9),
+        0 0 20px rgba(255, 215, 0, 0.8),
+        0 0 30px rgba(255, 0, 0, 0.6);
+      font-size: 3rem;
+      font-weight: 700;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+      white-space: nowrap;
+    }
+    @media (min-width: 768px) {
+      .title-glow {
+        font-size: 5rem;
+      }
+    }
+    .gift-button {
+      position: relative;
+      background: linear-gradient(45deg, #ffcc00, #ff6600, #ffcc00);
+      background-size: 200%;
+      animation: gradientBorder 3s ease infinite;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .gift-button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #ff9900, #ff3300, #ff9900);
+      background-size: 200%;
+      box-shadow: 0 0 30px rgba(255, 165, 0, 0.9);
+      animation: gradientBorder 1.5s ease infinite;
+    }
+    .wish-button, .prayer-button {
+      position: relative;
+      background: linear-gradient(45deg, #ff69b4, #ffd700, #ff69b4);
+      background-size: 300%;
+      animation: gradientMagic 4s ease infinite;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      transition: all 0.4s ease;
+      z-index: 10;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+    }
+    .wish-button:hover, .prayer-button:hover {
+      transform: scale(1.15) rotate(3deg);
+      box-shadow: 0 0 40px rgba(255, 105, 180, 1), 0 0 60px rgba(255, 215, 0, 0.8);
+      animation: gradientMagic 2s ease infinite;
+      background: linear-gradient(45deg, #ff4d4d, #ffd700, #ff69b4);
+    }
+    @keyframes gradientMagic {
+      0% { background-position: 0%; }
+      50% { background-position: 300%; }
+      100% { background-position: 0%; }
+    }
+    .button-sparkle {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ffffff, transparent);
+      border-radius: 50%;
+      animation: buttonSparkle 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 11;
+    }
+    @keyframes buttonSparkle {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(3) rotate(360deg); opacity: 0; }
+    }
+    .gift-open {
+      animation: giftOpen 1s ease forwards;
+      position: relative;
+    }
+    @keyframes giftOpen {
+      0% { transform: scale(0.5); opacity: 0; filter: brightness(0.5); }
+      50% { transform: scale(1.2); opacity: 1; filter: brightness(1.5); }
+      100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    }
+    .gift-shadow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+      pointer-events: none;
+      animation: giftSoftPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes giftSoftPulse {
+      0% { box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3); }
+      50% { box-shadow: 0 6px 25px rgba(255, 215, 0, 0.4); }
+      100% { box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3); }
+    }
+    .wish-style-1 {
+      color: #ff4d4d;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    .wish-style-2 {
+      color: #00ccff;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(0, 191, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    .wish-style-3 {
+      color: #33cc33;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(50, 205, 50, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    .wish-style-4 {
+      color: #ff9900;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 165, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    .wish-style-5 {
+      color: #ffd700;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 105, 180, 0.6), 0 0 30px rgba(255, 255, 255, 0.4);
+      animation: pulseText 2s ease-in-out infinite;
+    }
+    @keyframes pulseText {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .wish-button:active, .prayer-button:active {
+      animation: jelly 0.8s ease;
+    }
+    .puzzle-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 0 auto;
+      background: transparent;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      transition: background 0.5s ease;
+    }
+    .puzzle-container.completed {
+      background: url('birthday.jpg') no-repeat center;
+      background-size: cover;
+    }
+    .puzzle-piece {
+      position: absolute;
+      cursor: grab;
+      border: 2px solid #ffd700;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+      display: block;
+      background-image: url('birthday.jpg');
+      background-repeat: no-repeat;
+      background-size: 300px 300px;
+      transition: transform 0.1s ease, z-index 0.1s ease;
+    }
+    .puzzle-piece.dragging {
+      cursor: grabbing;
+      transform: scale(1.1);
+      z-index: 1000;
+    }
+    .puzzle-piece.snapped {
+      border: 2px solid #33cc33;
+      z-index: 5;
+    }
+    .secret-message {
+      display: none;
+      margin-top: 15px;
+      text-align: center;
+      position: relative;
+      padding: 20px;
+      background: linear-gradient(45deg, rgba(255, 182, 193, 0.2), rgba(255, 105, 180, 0.2));
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    }
+    .secret-message.reveal {
+      display: block;
+    }
+    .secret-message p {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #ff6b6b;
+      animation: gradientText 3s ease infinite, fallFromTop 1.5s ease forwards;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    @keyframes gradientText {
+      0% { color: #ff6b6b; }
+      50% { color: #ffb3b3; }
+      100% { color: #ff6b6b; }
+    }
+    @keyframes fallFromTop {
+      0% { transform: translateY(-50px); opacity: 0; }
+      60% { transform: translateY(10px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .secret-message-glow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.7);
+      animation: glowPulse 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .secret-message-star {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZDcwMCIgZD0iTTEyIDIuMjVsNS41IDkuM0gyLjVsNS41LTkuM3ptMCA0Ljg0bC0zLjUgNS45NiA2LjUtMi43IDYuNSAyLjctMy41LTUuOTZ6bTAgOS4xMWwtNS41IDkuMyA5LjUtMy45IDkuNSAzLjktNS41LTkuM3oiLz48L3N2Zz4=') no-repeat center;
+      background-size: contain;
+      animation: orbitStar 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes orbitStar {
+      0% { transform: rotate(0deg) translateX(50px) rotate(0deg); opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); opacity: 1; }
+    }
+    .animate-gradient-text {
+      background-size: 200%;
+      animation: gradientTextAnimation 3s ease infinite;
+    }
+    @keyframes gradientTextAnimation {
+      0% { background-position: 0%; }
+      50% { background-position: 100%; }
+      100% { background-position: 0%; }
+    }
+    .sparkle-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    img.object-contain {
+      object-fit: contain;
+    }
+    .wish-text-sparkle {
+      position: relative;
+    }
+    .wish-text-sparkle .sparkle {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ff69b4, transparent);
+      border-radius: 50%;
+      animation: textSparkle 1.5s ease-out infinite;
+    }
+    @keyframes textSparkle {
+      0% { transform: scale(0); opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+    .modal-content {
+      background: linear-gradient(45deg, #ff6b6b, #ffd700, #ff69b4);
+      background-size: 200%;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px rgba(255, 105, 180, 0.5), 0 0 50px rgba(255, 215, 0, 0.5);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: modalPop 1s ease forwards;
+      overflow: hidden;
+    }
+    @keyframes modalPop {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      60% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .modal-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      background-size: 200%;
+      animation: waveLight 3s ease infinite;
+      pointer-events: none;
+    }
+    @keyframes waveLight {
+      0% { background-position: 0%; }
+      50% { background-position: 200%; }
+      100% { background-position: 0%; }
+    }
+    .modal-content::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.5), transparent);
+      animation: lightBurst 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes lightBurst {
+      0% { width: 0; height: 0; opacity: 0.5; }
+      50% { width: 200px; height: 200px; opacity: 0; }
+      100% { width: 0; height: 0; opacity: 0.5; }
+    }
+    .modal-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+      animation: floatImage 4s ease-in-out infinite;
+    }
+    @keyframes floatImage {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+    .modal-content p {
+      font-size: 1.25rem;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 105, 180, 0.8);
+      animation: textShine 3s ease infinite;
+    }
+    @keyframes textShine {
+      0% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 105, 180, 0.8); color: #fff; }
+      50% { text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 30px rgba(255, 105, 180, 1); color: #ffd700; }
+      100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 105, 180, 0.8); color: #fff; }
+    }
+    .modal-content button {
+      background: linear-gradient(45deg, #ff6b6b, #ffb3b3);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .modal-content button:hover {
+      background: linear-gradient(45deg, #ff4d4d, #ff9999);
+      transform: scale(1.05);
+    }
+    .special-message {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #fff;
+      font-style: italic;
+      text-shadow: 0 0 5px rgba(255, 215, 0, 0.8);
+      animation: fadeInText 1.5s ease forwards;
+    }
+    @keyframes fadeInText {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .modal-sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+    .modal-confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: hsl(var(--hue), 100%, 50%);
+      animation: modalConfettiFall 2s ease-out forwards;
+      pointer-events: none;
+      border-radius: 2px;
+    }
+    @keyframes modalConfettiFall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+    }
+    .modal-star {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZDcwMCIgZD0iTTEyIDIuMjVsNS41IDkuM0gyLjVsNS41LTkuM3ptMCA0Ljg0bC0zLjUgNS45NiA2LjUtMi43IDYuNSAyLjctMy41LTUuOTZ6bTAgOS4xMWwtNS41IDkuMyA5LjUtMy45IDkuNSAzLjktNS41LTkuM3oiLz48L3N2Zz4=') no-repeat center;
+      background-size: contain;
+      animation: fallingStar 2s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes fallingStar {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
+    }
+    .modal-petal {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmNjliNCIgZD0iTTEyIDEyYzAgMi43Ni0yLjI0IDUtNSAyLjUtMi41IDAtMi41LTIuMjQtMi41LTUgMi41IDAtNS0yLjI0LTUtNSAyLjI0IDAgNSAyLjI0IDUgNXoiLz48L3N2Zz4=') no-repeat center;
+      background-size: contain;
+      animation: fallingPetal 3s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes fallingPetal {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+    }
+    .admin-wish-view {
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+    }
+    .admin-wish-view h3 {
+      color: #ff6b6b;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .admin-wish-view ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      color: #333;
+    }
+    .admin-wish-view li {
+      margin-bottom: 0.5rem;
+    }
+    .wish-textarea-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 1rem;
+      background: linear-gradient(45deg, rgba(255, 182, 193, 0.2), rgba(255, 228, 225, 0.2));
+      border-radius: 1.5rem;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.7);
+      animation: magicalGlow 3s ease-in-out infinite;
+    }
+    @keyframes magicalGlow {
+      0% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.7), 0 0 40px rgba(255, 215, 0, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(255, 105, 180, 1), 0 0 60px rgba(255, 215, 0, 0.8); }
+      100% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.7), 0 0 40px rgba(255, 215, 0, 0.5); }
+    }
+    .wish-textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 1rem;
+      border: none;
+      background: linear-gradient(135deg, rgba(255, 240, 245, 0.95), rgba(255, 228, 225, 0.95));
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      color: #ff4d4d;
+      font-weight: 600;
+      resize: none;
+      transition: all 0.3s ease;
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    .wish-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 1);
+      background: linear-gradient(135deg, rgba(255, 240, 245, 1), rgba(255, 228, 225, 1));
+      transform: scale(1.03);
+    }
+    .wish-textarea:hover {
+      box-shadow: 0 0 35px rgba(255, 105, 180, 1);
+      transform: scale(1.03);
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+      50% { box-shadow: 0 0 25px rgba(255, 105, 180, 0.9); }
+      100% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+    }
+    .wish-textarea::placeholder {
+      color: #ff9999;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .textarea-glow {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      border-radius: 1.5rem;
+      background: linear-gradient(45deg, #ff69b4, #ffd700, #ff69b4, #ffd700);
+      background-size: 300%;
+      animation: gradientFlow 6s ease infinite;
+      z-index: -1;
+      filter: blur(10px);
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0%; }
+      50% { background-position: 300%; }
+      100% { background-position: 0%; }
+    }
+    .textarea-sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 2.5s ease-out infinite;
+      pointer-events: none;
+    }
+.cake-container {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  margin: 20px auto;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+  background: url('padth.jpg') no-repeat center;
+  background-size: cover; /* Hiển thị full hình và che kín vùng container */
+}
+
+  .cake-container:hover {
+    transform: scale(1.1) rotate(2deg);
+    filter: brightness(1.2);
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.7);
+  }
+
+  .cake-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .cake-burst {
+    animation: cakeBurst 1.5s ease forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @keyframes cakeBurst {
+    0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    50% { transform: scale(1.4); opacity: 0.9; filter: brightness(2); }
+    100% { transform: scale(1.2); opacity: 0.8; filter: brightness(1.5); }
+  }
+
+  .cake-burst-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3), transparent);
+    animation: burstGlow 1.5s ease-out forwards;
+  }
+
+  @keyframes burstGlow {
+    0% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1.5); }
+    100% { opacity: 0; transform: scale(2); }
+  }
+
+  .cake-sparkle {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.9), transparent);
+    border-radius: 50%;
+    animation: cakeSparkle 1.2s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes cakeSparkle {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(4) rotate(720deg); opacity: 0; }
+  }
+
+  .cake-star {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZDcwMCIgZD0iTTEyIDIuMjVsNS41IDkuM0gyLjVsNS41LTkuM3ptMCA0Ljg0bC0zLjUgNS45NiA2LjUtMi43IDYuNSAyLjctMy41LTUuOTZ6bTAgOS4xMWwtNS41IDkuMyA5LjUtMy45IDkuNSAzLjktNS41LTkuM3oiLz48L3N2Zz4=') no-repeat center;
+    background-size: contain;
+    animation: cakeStar 1.8s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes cakeStar {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
+  }
+
+  .cake-petal {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmNjliNCIgZD0iTTEyIDEyYzAgMi43Ni0yLjI0IDUtNSAyLjUtMi41IDAtMi41LTIuMjQtMi41LTUgMi41IDAtNS0yLjI0LTUtNSAyLjI0IDAgNSAyLjI0IDUgNXoiLz48L3N2Zz4=') no-repeat center;
+    background-size: contain;
+    animation: cakePetal 2s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes cakePetal {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)) rotate(720deg); opacity: 0; }
+  }
+
+  .cake-cut {
+    animation: cakeTransition 1s ease forwards;
+  }
+
+  @keyframes cakeTransition {
+    0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    50% { transform: scale(1.2) rotate(5deg); opacity: 0.5; filter: brightness(1.5); }
+    100% { transform: scale(0.8) rotate(10deg); opacity: 0; filter: brightness(2); }
+  }
+
+  .cake-message {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #ff4d4d;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    animation: messageReveal 1.5s ease forwards;
+    margin-top: 20px;
+    position: relative;
+  }
+
+  @keyframes messageReveal {
+    0% { transform: translateY(50px); opacity: 0; filter: brightness(0.5); }
+    60% { transform: translateY(-10px); opacity: 1; filter: brightness(1.5); }
+    100% { transform: translateY(0); opacity: 1; filter: brightness(1); }
+  }
+
+  .cake-message-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 10px;
+    background: linear-gradient(45deg, rgba(255, 105, 180, 0.4), rgba(255, 215, 0, 0.4));
+    filter: blur(15px);
+    z-index: -1;
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+    .final-modal-content {
+      background: linear-gradient(45deg, #ff4d4d, #ffd700, #ff69b4);
+      padding: 3rem;
+      border-radius: 2rem;
+      box-shadow: 0 10px 40px rgba(255, 105, 180, 0.7), 0 0 60px rgba(255, 215, 0, 0.7);
+      animation: modalPop 1.2s ease forwards;
+    }
+    .final-modal-content p {
+      font-size: 1.5rem;
+      animation: textShine 2.5s ease infinite;
+    }
+    .final-modal-content .special-message {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      animation: fadeInText 2s ease forwards;
+    }
+
+    .gift-burst {
+  animation: giftBurst 1.5s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes giftBurst {
+  0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+  50% { transform: scale(1.3); opacity: 0.8; filter: brightness(2); }
+  100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+}
+
+.gift-burst-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.gift-burst-sparkle {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.9), transparent);
+  border-radius: 50%;
+  animation: burstSparkle 1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes burstSparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(5) rotate(720deg); opacity: 0; }
+}
+
+.gift-open img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover; /* Changed from object-contain to ensure proper scaling */
+  display: block;
+  margin: 0 auto;
+}
+
+/* Ensure modal images are responsive */
+.modal-content img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+  animation: floatImage 4s ease-in-out infinite;
+}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <canvas id="fireworks"></canvas>
+  <audio id="bg-music" loop>
+    <source src="https://www.kozco.com/tech/piano2-Coolio.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="pop-sound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-30.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-0">
+    <source src="https://www.soundjay.com/misc/sounds/magic-chime-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-1">
+    <source src="https://www.soundjay.com/misc/sounds/bell-ring-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-2">
+    <source src="https://www.soundjay.com/misc/sounds/magic-wand-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-3">
+    <source src="https://www.soundjay.com/misc/sounds/twinkle-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-4">
+    <source src="https://www.soundjay.com/misc/sounds/chime-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-5">
+    <source src="https://www.soundjay.com/misc/sounds/magic-spell-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="gift-sound">
+    <source src="https://www.soundjay.com/misc/sounds/magic-spell-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="cake-sound">
+    <source src="https://www.soundjay.com/misc/sounds/magic-chime-01.mp3" type="audio/mpeg">
+  </audio>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const PuzzlePiece = ({ piece, onMouseDown, onMouseMove, onMouseUp }) => {
+      const { id, x, y, correctX, correctY, width, height, isDragging, isSnapped } = piece;
+      return (
+        <div
+          className={`puzzle-piece ${isDragging ? 'dragging' : ''} ${isSnapped ? 'snapped' : ''}`}
+          style={{
+            left: x,
+            top: y,
+            width: width,
+            height: height,
+            backgroundPosition: `-${correctX}px -${correctY}px`
+          }}
+          onMouseDown={(e) => onMouseDown(e, id)}
+          onMouseMove={onMouseMove}
+          onMouseUp={onMouseUp}
+        />
+      );
+    };
+
+    const PuzzleGame = ({ setConfetti, setIsCompleted }) => {
+      const gridSize = 3;
+      const pieceSize = 100;
+      const snapThreshold = 40;
+      const [pieces, setPieces] = useState([]);
+      const [draggingPiece, setDraggingPiece] = useState(null);
+      const [secretMessageStars, setSecretMessageStars] = useState([]);
+
+      useEffect(() => {
+        const initialPieces = [];
+        for (let row = 0; row < gridSize; row++) {
+          for (let col = 0; col < gridSize; col++) {
+            const id = row * gridSize + col;
+            const piece = {
+              id,
+              correctX: col * pieceSize,
+              correctY: row * pieceSize,
+              x: 0,
+              y: 0,
+              width: pieceSize,
+              height: pieceSize,
+              isDragging: false,
+              isSnapped: false
+            };
+            initialPieces.push(piece);
+          }
+        }
+        initialPieces.forEach(piece => adjustPiecePosition(piece, initialPieces));
+
+        const updatedPieces = initialPieces.map(piece => {
+          const { correctX, correctY, x, y } = piece;
+          if (Math.abs(x - correctX) < snapThreshold && Math.abs(y - correctY) < snapThreshold) {
+            return { ...piece, x: correctX, y: correctY, isSnapped: true };
+          }
+          return piece;
+        });
+
+        setPieces(updatedPieces);
+        checkPuzzleComplete(updatedPieces);
+      }, []);
+
+      const adjustPiecePosition = (piece, allPieces) => {
+        let overlap = true;
+        let attempts = 0;
+        const maxAttempts = 100;
+        while (overlap && attempts < maxAttempts) {
+          overlap = false;
+          const newX = Math.random() * (300 - pieceSize);
+          const newY = Math.random() * (300 - pieceSize);
+          piece.x = newX;
+          piece.y = newY;
+          for (let otherPiece of allPieces) {
+            if (otherPiece.id === piece.id) continue;
+            const dx = piece.x - otherPiece.x;
+            const dy = piece.y - otherPiece.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < pieceSize * 0.7) {
+              overlap = true;
+              break;
+            }
+          }
+          attempts++;
+        }
+        if (attempts >= maxAttempts) {
+          console.warn("Could not find non-overlapping position for piece", piece.id);
+          piece.x = Math.random() * 200;
+          piece.y = Math.random() * 200;
+        }
+      };
+
+      const handleMouseDown = (e, id) => {
+        const piece = pieces.find(p => p.id === id);
+        if (piece.isSnapped) return;
+        setDraggingPiece({
+          id,
+          offsetX: e.clientX - piece.x,
+          offsetY: e.clientY - piece.y
+        });
+        setPieces(prev =>
+          prev.map(p =>
+            p.id === id ? { ...p, isDragging: true } : p
+          )
+        );
+      };
+
+      const handleMouseMove = (e) => {
+        if (draggingPiece) {
+          const newX = e.clientX - draggingPiece.offsetX;
+          const newY = e.clientY - draggingPiece.offsetY;
+          setPieces(prev =>
+            prev.map(p =>
+              p.id === draggingPiece.id ? { ...p, x: newX, y: newY } : p
+            )
+          );
+        }
+      };
+
+      const handleMouseUp = () => {
+        if (draggingPiece) {
+          const pieceIndex = pieces.findIndex(p => p.id === draggingPiece.id);
+          const piece = pieces[pieceIndex];
+          const { correctX, correctY } = piece;
+          const currentX = piece.x;
+          const currentY = piece.y;
+
+          const isSnapped = Math.abs(currentX - correctX) < snapThreshold && Math.abs(currentY - correctY) < snapThreshold;
+          
+          const updatedPieces = [...pieces];
+          updatedPieces[pieceIndex] = {
+            ...piece,
+            x: isSnapped ? correctX : currentX,
+            y: isSnapped ? correctY : currentY,
+            isSnapped: isSnapped,
+            isDragging: false
+          };
+
+          setPieces(updatedPieces);
+          checkPuzzleComplete(updatedPieces);
+          setDraggingPiece(null);
+        }
+      };
+
+      const checkPuzzleComplete = (updatedPieces) => {
+        const allSnapped = updatedPieces.every(piece => piece.isSnapped);
+        if (allSnapped) {
+          setIsCompleted(true);
+          const newConfetti = Array.from({ length: 50 }, (_, i) => ({
+            id: Date.now() + i + 4000,
+            left: Math.random() * window.innerWidth,
+            hue: Math.random() * 360,
+            delay: Math.random() * 0.5
+          }));
+          setConfetti(prev => [...prev, ...newConfetti]);
+
+          const newStars = Array.from({ length: 10 }, (_, i) => ({
+            id: Date.now() + i + 5000,
+            angle: (i / 10) * 360,
+            delay: Math.random() * 1.5
+          }));
+          setSecretMessageStars(newStars);
+        }
+      };
+
+      return (
+        <div className="mt-6">
+          <p className="text-xl font-semibold text-pink-600 mb-4 text-center">
+            Ghép hình để khám phá lời chúc bí mật! 🎂
+          </p>
+          <div className={`puzzle-container ${pieces.every(piece => piece.isSnapped) ? 'completed' : ''}`}>
+            {pieces.map(piece => (
+              <PuzzlePiece
+                key={piece.id}
+                piece={piece}
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={handleMouseUp}
+              />
+            ))}
+          </div>
+          <div className={`secret-message ${pieces.every(piece => piece.isSnapped) ? 'reveal' : ''}`}>
+            <div className="secret-message-glow"></div>
+            <p>Lời chúc bí mật:</p>
+            <p>Chị P.Anh ơi cảm ơn chị thời gia qua giúp em quá trời luôn nhờ! haha! Thì em làm ra cái wed này chúc chị sinh nhật thật vui vẻ và cảm ơn về những điều chị đem tới em đó giờ, hạnh phúc lắm luôn á! cảm ơn chị rất nhiều ko bt cảm ơn sao cho hết nửa chắc sẽ tìm cách để đền đáp những j hổm h chị đem đến cho e quá, cảm ơn chị rất nhiều! ❤️</p>
+            {secretMessageStars.map(star => (
+              <div
+                key={star.id}
+                className="secret-message-star"
+                style={{
+                  transform: `rotate(${star.angle}deg) translateX(50px)`,
+                  animationDelay: `${star.delay}s`
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      );
+    };
+
+  const CakeCutting = ({ setConfetti }) => {
+    const [isCut, setIsCut] = useState(false);
+    const [animationStage, setAnimationStage] = useState('initial');
+    const [cakeParticles, setCakeParticles] = useState({
+      sparkles: [],
+      stars: [],
+      petals: []
+    });
+
+    const handleCakeCut = () => {
+      if (!isCut) {
+        setIsCut(true);
+        setAnimationStage('burst');
+        document.getElementById('cake-sound').play().catch(err => console.log("Cake sound error:", err));
+
+        // Create burst particles
+        const newSparkles = Array.from({ length: 100 }, (_, i) => ({
+          id: Date.now() + i,
+          left: Math.random() * 100 + '%',
+          top: Math.random() * 100 + '%',
+          delay: Math.random() * 0.8
+        }));
+        const newStars = Array.from({ length: 50 }, (_, i) => ({
+          id: Date.now() + i + 1000,
+          left: Math.random() * 100 + '%',
+          delay: Math.random() * 1.2
+        }));
+        const newPetals = Array.from({ length: 60 }, (_, i) => ({
+          id: Date.now() + i + 2000,
+          left: Math.random() * 100 + '%',
+          x: (Math.random() - 0.5) * 200,
+          y: (Math.random() - 0.5) * 200,
+          delay: Math.random() * 1.5
+        }));
+        setCakeParticles({
+          sparkles: newSparkles,
+          stars: newStars,
+          petals: newPetals
+        });
+
+        // Trigger confetti
+        const newConfetti = Array.from({ length: 150 }, (_, i) => ({
+          id: Date.now() + i + 6000,
+          left: Math.random() * window.innerWidth,
+          hue: Math.random() * 360,
+          delay: Math.random() * 0.8
+        }));
+        setConfetti(prev => [...prev, ...newConfetti]);
+
+        // Transition to next stages
+        setTimeout(() => {
+          setAnimationStage('transition');
+          setCakeParticles({ sparkles: [], stars: [], petals: [] });
+        }, 1500);
+        setTimeout(() => {
+          setAnimationStage('reveal');
+          setConfetti([]);
+        }, 2500);
+      }
+    };
+
+    return (
+      <div className="mt-8">
+        <div className={`cake-container ${animationStage === 'burst' ? 'cake-burst' : ''}`} onClick={handleCakeCut}>
+          {(animationStage === 'initial' || animationStage === 'burst') && (
+            <>
+              <p className="text-center text-lg font-semibold text-pink-600 mb-2">HÃY NHẤN VÀO HÌNH ẢNH PHÍA DƯỚI</p>
+              <img
+                src="pabammoi.jpg"
+                alt="Birthday Cake"
+                className={`cake-image ${animationStage === 'burst' || animationStage === 'transition' ? 'cake-cut' : ''}`}
+              />
+              {animationStage === 'burst' && (
+                <div className="cake-burst-overlay">
+                  {cakeParticles.sparkles.map(sparkle => (
+                    <div
+                      key={sparkle.id}
+                      className="cake-sparkle"
+                      style={{
+                        left: sparkle.left,
+                        top: sparkle.top,
+                        animationDelay: `${sparkle.delay}s`
+                      }}
+                    />
+                  ))}
+                  {cakeParticles.stars.map(star => (
+                    <div
+                      key={star.id}
+                      className="cake-star"
+                      style={{
+                        left: star.left,
+                        animationDelay: `${star.delay}s`
+                      }}
+                    />
+                  ))}
+                  {cakeParticles.petals.map(petal => (
+                    <div
+                      key={petal.id}
+                      className="cake-petal"
+                      style={{
+                        left: petal.left,
+                        '--x': petal.x,
+                        '--y': petal.y,
+                        animationDelay: `${petal.delay}s`
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        {(animationStage === 'reveal') && (
+          <div className="cake-message">
+            Chúc chị một sinh nhật ngọt ngào và hạnh phúc!!! 🎂
+            <div className="cake-message-glow"></div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+const App = () => {
+  const [currentWish, setCurrentWish] = useState(0);
+  const [balloons, setBalloons] = useState([]);
+  const [giftOpen, setGiftOpen] = useState(false);
+  const [sparkles, setSparkles] = useState([]);
+  const [confetti, setConfetti] = useState([]);
+  const [balloonConfetti, setBalloonConfetti] = useState([]);
+  const [buttonSparkles, setButtonSparkles] = useState([]);
+  const [wishChanged, setWishChanged] = useState(false);
+  const [isCompleted, setIsCompleted] = useState(false);
+  const [userWish, setUserWish] = useState('');
+  const [showWishModal, setShowWishModal] = useState(false);
+  const [showPrayerModal, setShowPrayerModal] = useState(false);
+  const [showFinalThankYouModal, setShowFinalThankYouModal] = useState(false);
+  const [showPrayerModalAlt, setShowPrayerModalAlt] = useState(false); // New alternate modal
+  const [showFinalThankYouModalAlt, setShowFinalThankYouModalAlt] = useState(false); // New alternate modal
+  const [giftAnimationStage, setGiftAnimationStage] = useState('initial'); // New state for gift animation
+  const [storedWishes, setStoredWishes] = useState([]);
+  const [modalSparkles, setModalSparkles] = useState([]);
+  const [modalConfetti, setModalConfetti] = useState([]);
+  const [modalStars, setModalStars] = useState([]);
+  const [modalPetals, setModalPetals] = useState([]);
+  const crushName = "chị P.Anh";
+  const username = new URLSearchParams(window.location.search).get('username') || 'Guest';
+  const isAdmin = username.toLowerCase() === 'admin';
+  const wishes = [
+    undefined,
+    `Chúc ${crushName} sinh nhật vui vẻ! 🌞`,
+    `Mong ${crushName} có một năm mới tràn đầy hạnh phúc và sẽ luôn dễ thương như đó giờ! 🎉`,
+    `Chúc ${crushName} tuổi mới luôn khỏe mạnh, lấy đươc nhất trường và thành phố Cần Thơ hsg Tiếng Anh! 🎂`,
+    `Chúc ${crushName} sang tuổi mới thêm xinh xắn, tươi tắn, ngày càng giỏi giang và có thật nhiều may mắn!🥰`,
+    `Chúc mừng sinh nhật! ${crushName} Chúc chị sẽ có nhiều sự yêu thương hơn nữa nhe=)! 🥰`
+  ];
+  const balloonImages = [
+    'https://images.pexels.com/photos/10435104/pexels-photo-10435104.png',
+    'https://images.pexels.com/photos/10435106/pexels-photo-10435106.png',
+    'https://images.pexels.com/photos/10435105/pexels-photo-10435105.png'
+  ];
+  const particlesRef = useRef([]);
+
+  useEffect(() => {
+    // Existing useEffect logic for music, fireworks, balloons, etc. remains unchanged
+    const music = document.getElementById('bg-music');
+    music.volume = 0.3;
+    music.play().catch(err => console.log("Music auto-play prevented:", err));
+
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const animateFireworks = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      if (Math.random() < 0.1) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height * 0.7;
+        for (let i = 0; i < 40; i++) {
+          particlesRef.current.push({
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 12,
+            vy: (Math.random() - 0.5) * 12,
+            color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+            size: Math.random() * 8 + 4,
+            life: 120,
+            alpha: 1
+          });
+        }
+      }
+
+      particlesRef.current.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.life -= 1;
+        p.size *= 0.98;
+        p.alpha = p.life / 120;
+        
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `${p.color.slice(0, -1)}, ${p.alpha})`;
+        ctx.fill();
+        
+        if (p.life <= 0) {
+          particlesRef.current.splice(i, 1);
+        }
+      });
+
+      requestAnimationFrame(animateFireworks);
+    };
+    animateFireworks();
+
+    const createBgSparkles = () => {
+      const sparkles = document.createElement('div');
+      sparkles.className = 'bg-sparkle';
+      sparkles.style.left = `${Math.random() * 100}%`;
+      sparkles.style.top = `${Math.random() * 100}%`;
+      sparkles.style.animationDelay = `${Math.random() * 1.5}s`;
+      document.body.appendChild(sparkles);
+      setTimeout(() => sparkles.remove(), 1800);
+    };
+    const bgSparkleInterval = setInterval(createBgSparkles, 300);
+
+    const createButtonSparkles = () => {
+      const newSparkles = Array.from({ length: 5 }, (_, i) => ({
+        id: Date.now() + i,
+        left: Math.random() * 200 - 100,
+        top: Math.random() * 80 - 40,
+        delay: Math.random() * 0.8
+      }));
+      setButtonSparkles(prev => [...prev, ...newSparkles]);
+      setTimeout(() => {
+        setButtonSparkles(prev => prev.filter(s => !newSparkles.some(ns => ns.id === s.id)));
+      }, 1200);
+    };
+    const buttonSparkleInterval = setInterval(createButtonSparkles, 1000);
+
+    const createBalloons = () => {
+      const newBalloons = Array.from({ length: 4 }, (_, i) => ({
+        id: Date.now() + i,
+        left: Math.random() * (window.innerWidth - 70),
+        image: balloonImages[Math.floor(Math.random() * balloonImages.length)]
+      }));
+      setBalloons(prev => [...prev, ...newBalloons]);
+    };
+
+    const balloonInterval = setInterval(createBalloons, 2000);
+
+    if (isAdmin) {
+      const wishes = JSON.parse(localStorage.getItem('wishes') || '[]');
+      setStoredWishes(wishes);
+    }
+
+    return () => {
+      clearInterval(balloonInterval);
+      clearInterval(bgSparkleInterval);
+      clearInterval(buttonSparkleInterval);
+      particlesRef.current = [];
+    };
+  }, [isAdmin]);
+
+  const handleWishChange = () => {
+    // Existing handleWishChange logic remains unchanged
+    try {
+      setWishChanged(true);
+      setTimeout(() => setWishChanged(false), 1500);
+      let nextWish = (currentWish + 1) % wishes.length;
+      
+      if (!wishes[nextWish]) {
+        nextWish = (nextWish + 1) % wishes.length;
+      }
+      
+      setCurrentWish(nextWish);
+      const sound = document.getElementById(`wish-sound-${nextWish}`);
+      if (sound) {
+        sound.play().catch(err => console.log("Sound play error:", err));
+      } else {
+        console.log(`Sound wish-sound-${nextWish} not found`);
+      }
+
+      const isSpecialWish = nextWish === 5;
+      const sparkleCount = isSpecialWish ? 80 : 40;
+      const confettiCount = isSpecialWish ? 120 : 60;
+
+      const newSparkles = Array.from({ length: sparkleCount }, (_, i) => ({
+        id: Date.now() + i,
+        left: Math.random() * 500 - 250,
+        top: Math.random() * 150 - 75,
+        delay: Math.random() * 0.8
+      }));
+      setSparkles(newSparkles);
+
+      const newConfetti = Array.from({ length: confettiCount }, (_, i) => ({
+        id: Date.now() + i + 1000,
+        left: Math.random() * window.innerWidth,
+        hue: Math.random() * 360,
+        delay: Math.random() * 0.5
+      }));
+      setConfetti(newConfetti);
+
+      setTimeout(() => {
+        setSparkles([]);
+        setConfetti([]);
+      }, 3000);
+    } catch (err) {
+      console.error("Error in handleWishChange:", err);
+    }
+  };
+
+  const handleGiftOpen = () => {
+    try {
+      setGiftOpen(true);
+      setGiftAnimationStage('burst');
+      document.getElementById('gift-sound').play().catch(err => console.log("Gift sound error:", err));
+
+      // Create a burst of effects
+      const newSparkles = Array.from({ length: 100 }, (_, i) => ({
+        id: Date.now() + i,
+        left: Math.random() * 600 - 300,
+        top: Math.random() * 400 - 200,
+        delay: Math.random() * 1
+      }));
+      setSparkles(newSparkles);
+
+      const newConfetti = Array.from({ length: 150 }, (_, i) => ({
+        id: Date.now() + i + 2000,
+        left: Math.random() * window.innerWidth,
+        hue: Math.random() * 360,
+        delay: Math.random() * 0.8
+      }));
+      setConfetti(newConfetti);
+
+      const newStars = Array.from({ length: 50 }, (_, i) => ({
+        id: Date.now() + i + 4000,
+        left: Math.random() * window.innerWidth,
+        delay: Math.random() * 1.5
+      }));
+      setModalStars(newStars);
+
+      // Transition to reveal stage after 1.5s
+      setTimeout(() => {
+        setGiftAnimationStage('reveal');
+        setSparkles([]);
+        setConfetti([]);
+        setModalStars([]);
+      }, 1500);
+
+      // Clear effects after reveal
+      setTimeout(() => {
+        setGiftAnimationStage('complete');
+      }, 3000);
+    } catch (err) {
+      console.error("Error in handleGiftOpen:", err);
+    }
+  };
+
+  const handleBalloonPop = (id, left) => {
+    // Existing handleBalloonPop logic remains unchanged
+    try {
+      setBalloons(prev => 
+        prev.map(b => b.id === id ? {...b, popped: true} : b)
+      );
+      document.getElementById('pop-sound').play().catch(err => console.log("Pop sound error:", err));
+
+      const newBalloonConfetti = Array.from({ length: 20 }, (_, i) => ({
+        id: Date.now() + i + 3000,
+        left: left,
+        x: (Math.random() - 0.5) * 100,
+        y: (Math.random() - 0.5) * 100,
+        hue: Math.random() * 360,
+        delay: Math.random() * 0.3
+      }));
+      setBalloonConfetti(prev => [...prev, ...newBalloonConfetti]);
+
+      setTimeout(() => {
+        setBalloons(prev => prev.filter(b => b.id !== id));
+        setBalloonConfetti(prev => prev.filter(c => !newBalloonConfetti.some(nc => nc.id === c.id)));
+      }, 1500);
+    } catch (err) {
+      console.error("Error in handleBalloonPop:", err);
+    }
+  };
+
+  const handleWishSubmit = () => {
+    if (userWish.trim()) {
+      const now = new Date();
+      const wishData = {
+        name: crushName,
+        wish: userWish,
+        timestamp: now.toISOString()
+      };
+      const wishes = JSON.parse(localStorage.getItem('wishes') || '[]');
+      wishes.push(wishData);
+      localStorage.setItem('wishes', JSON.stringify(wishes));
+      setStoredWishes(wishes);
+      setUserWish('');
+      setShowWishModal(false);
+      setShowPrayerModal(true);
+      createModalEffects();
+    }
+  };
+
+  const createModalEffects = () => {
+    const newSparkles = Array.from({ length: 50 }, (_, i) => ({
+      id: Date.now() + i,
+      left: Math.random() * 100 + '%',
+      top: Math.random() * 100 + '%',
+      delay: Math.random() * 1.5
+    }));
+    setModalSparkles(newSparkles);
+
+    const newConfetti = Array.from({ length: 60 }, (_, i) => ({
+      id: Date.now() + i + 1000,
+      left: Math.random() * 100 + '%',
+      hue: Math.random() * 360,
+      delay: Math.random() * 1
+    }));
+    setModalConfetti(newConfetti);
+
+    const newStars = Array.from({ length: 30 }, (_, i) => ({
+      id: Date.now() + i + 2000,
+      left: Math.random() * 100 + '%',
+      delay: Math.random() * 2
+    }));
+    setModalStars(newStars);
+
+    const newPetals = Array.from({ length: 40 }, (_, i) => ({
+      id: Date.now() + i + 3000,
+      left: Math.random() * 100 + '%',
+      delay: Math.random() * 3
+    }));
+    setModalPetals(newPetals);
+
+    setTimeout(() => {
+      setModalSparkles([]);
+      setModalConfetti([]);
+      setModalStars([]);
+      setModalPetals([]);
+    }, 3000);
+  };
+
+  const formatTimestamp = (timestamp) => {
+    const date = new Date(timestamp);
+    return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center p-4 sm:p-6 relative z-10">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-8 sm:mb-10 title-glow text-center">
+        Chúc Mừng Sinh Nhật {crushName}! 🎉
+      </h1>
+
+      <div className="bg-white bg-opacity-90 p-6 sm:p-8 rounded-2xl shadow-2xl wish-container max-w-md sm:max-w-lg w-full mb-8 sm:mb-10 transition-all hover:scale-105 relative" tabIndex="0" onFocus={(e) => e.target.blur()}>
+        <div className="soft-shadow"></div>
+        {wishChanged && <div className="glow-container"></div>}
+        <p className={`text-xl sm:text-2xl text-gray-900 mb-4 sm:mb-6 font-bold ${wishChanged ? `wish-transition-${currentWish}` : ''} wish-style-${currentWish} text-center`}>
+          {wishes[currentWish] || 'Chọn lời chúc tiếp theo!'}
+        </p>
+        {sparkles.map(sparkle => (
+          <div
+            key={sparkle.id}
+            className="sparkle"
+            style={{
+              left: `calc(50% + ${sparkle.left}px)`,
+              top: `calc(50% + ${sparkle.top}px)`,
+              animationDelay: `${sparkle.delay}s`
+            }}
+          />
+        ))}
+        {confetti.map(piece => (
+          <div
+            key={piece.id}
+            className="confetti"
+            style={{
+              left: piece.left,
+              '--hue': piece.hue,
+              animationDelay: `${piece.delay}s`
+            }}
+          />
+        ))}
+        <div className="flex justify-center">
+          <button
+            onClick={handleWishChange}
+            className="wish-button text-white px-6 sm:px-8 py-2 sm:py-3 rounded-full transition-all shadow-md hover:shadow-lg text-base sm:text-lg font-semibold"
+          >
+            Lời Chúc ➡
+          </button>
+        </div>
+      </div>
+
+      <div className="relative mb-8 sm:mb-10">
+        <button
+          onClick={handleGiftOpen}
+          className="bg-gradient-to-r from-amber-400 to-yellow-400 text-gray-900 px-8 sm:px-10 py-3 sm:py-4 rounded-full transition-all shadow-lg text-lg sm:text-xl font-semibold gift-button"
+        >
+          🎁 Mở Quà Đặc Biệt
+        </button>
+        {buttonSparkles.map(sparkle => (
+          <div
+            key={sparkle.id}
+            className="button-sparkle"
+            style={{
+              left: `calc(50% + ${sparkle.left}px)`,
+              top: `calc(50% + ${sparkle.top}px)`,
+              animationDelay: `${sparkle.delay}s`
+            }}
+          />
+        ))}
+      </div>
+
+      {giftOpen && (
+        <div className={`bg-white bg-opacity-95 p-6 sm:p-8 rounded-2xl shadow-2xl max-w-md sm:max-w-lg w-full gift-open relative ${giftAnimationStage === 'burst' ? 'gift-burst' : ''}`}>
+          <div className="gift-shadow"></div>
+          {giftAnimationStage === 'burst' && (
+            <div className="gift-burst-overlay">
+              {[...Array(20)].map((_, i) => (
+                <div
+                  key={`burst-sparkle-${i}`}
+                  className="gift-burst-sparkle"
+                  style={{
+                    left: `${Math.random() * 100}%`,
+                    top: `${Math.random() * 100}%`,
+                    animationDelay: `${Math.random() * 0.5}s`
+                  }}
+                />
+              ))}
+            </div>
+          )}
+          {(giftAnimationStage === 'reveal' || giftAnimationStage === 'complete') && (
+            <>
+              <div className="relative mb-4 sm:mb-6 text-center">
+                <p className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-500 to-yellow-400 animate-gradient-text">
+                  Gửi Pascal ❤
+                </p>
+                <div className="absolute inset-0 sparkle-container">
+                  {[...Array(10)].map((_, i) => (
+                    <div
+                      key={`title-sparkle-${i}`}
+                      className="sparkle"
+                      style={{
+                        left: `${Math.random() * 100}%`,
+                        top: `${Math.random() * 100}%`,
+                        animationDelay: `${Math.random() * 1.5}s`
+                      }}
+                    />
+                  ))}
+                </div>
+                <div className="absolute inset-0 glow-container rounded-xl"></div>
+              </div>
+              <div className="relative w-full max-w-xs mx-auto mb-6">
+                <img
+                  src="./Phương Anh.jpg"
+                  alt="Quà tặng cho Phương Anh"
+                  className="rounded-xl shadow-xl w-full h-48 sm:h-56 object-cover mx-auto animate-jelly"
+                  onError={(e) => console.error("Image load error:", e)}
+                />
+                <div className="absolute inset-0 glow-container rounded-xl"></div>
+              </div>
+              <p className="text-gray-800 mb-3 sm:mb-4 text-base sm:text-lg font-medium text-center">Chúc Phương Anh tuổi mới:</p>
+              <ul className="list-disc text-left text-gray-700 pl-6 mb-4 sm:mb-6 text-sm sm:text-base wish-text-sparkle">
+                <li>✨ Xinh đẹp và vui tươi mỗi ngày!</li>
+                <li>💖 Đong đầy hạnh phúc với những điều bất ngờ, thú vị!</li>
+                <li>🌟 Luôn được mọi người yêu thương và yêu mến!</li>
+                <li>🎉 Chúc chị có một sinh nhật thật đáng nhớ, tràn ngập niềm vui và những điều diệu kỳ nhé! 🥳</li>
+                {[...Array(5)].map((_, i) => (
+                  <div key={`wish-sparkle-${i}`} className="sparkle" style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%`, animationDelay: `${Math.random() * 1.5}s` }} />
+                ))}
+              </ul>
+              <PuzzleGame setConfetti={setConfetti} setIsCompleted={setIsCompleted} />
+              {isCompleted && (
+                <div className="mt-6 p-6 bg-white bg-opacity-90 rounded-2xl shadow-2xl max-w-md w-full">
+                  <h3 className="text-2xl font-bold text-pink-600 mb-4 text-center">Viết Điều Ước Của Chị! 🌟</h3>
+                  <div className="wish-textarea-container">
+                    <textarea
+                      value={userWish}
+                      onChange={(e) => setUserWish(e.target.value)}
+                      placeholder="Hãy viết điều ước của chị tại đây..."
+                      className="wish-textarea"
+                      rows="4"
+                    />
+                    <div className="textarea-glow"></div>
+                    {[...Array(12)].map((_, i) => (
+                      <div
+                        key={`textarea-sparkle-${i}`}
+                        className="textarea-sparkle"
+                        style={{
+                          left: `${Math.random() * 100}%`,
+                          top: `${Math.random() * 100}%`,
+                          animationDelay: `${Math.random() * 2.5}s`
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    onClick={() => { setShowWishModal(true); createModalEffects(); }}
+                    className="prayer-button text-white px-6 py-2 rounded-full transition-all shadow-md hover:shadow-lg w-full mt-4"
+                  >
+                    Cầu Nguyện
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {showWishModal && (
+        <div className="modal">
+          <div className="modal-content">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">Xác Nhận Điều Ước 🎉</h3>
+            <p>Món quà đặc biệt cuối cùng sẽ có sau khi gủi đều ước nhưng nhớ là viết đều ước rồi nó mới xuất hiện đó nha!!!!!!</p>
+            <p className="italic">"{userWish}"</p>
+            <div className="flex justify-center space-x-4 mt-6">
+              <button
+                onClick={handleWishSubmit}
+                className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-2 rounded-full font-semibold transition-all hover:scale-105"
+              >
+                Xác nhận
+              </button>
+              <button
+                onClick={() => setShowWishModal(false)}
+                className="bg-gradient-to-r from-gray-400 to-gray-500 text-white px-6 py-2 rounded-full font-semibold transition-all hover:scale-105"
+              >
+                Hủy
+              </button>
+            </div>
+            {modalSparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="modal-sparkle"
+                style={{
+                  left: sparkle.left,
+                  top: sparkle.top,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+            {modalConfetti.map(piece => (
+              <div
+                key={piece.id}
+                className="modal-confetti"
+                style={{
+                  left: piece.left,
+                  '--hue': piece.hue,
+                  animationDelay: `${piece.delay}s`
+                }}
+              />
+            ))}
+            {modalStars.map(star => (
+              <div
+                key={star.id}
+                className="modal-star"
+                style={{
+                  left: star.left,
+                  animationDelay: `${star.delay}s`
+                }}
+              />
+            ))}
+            {modalPetals.map(petal => (
+              <div
+                key={petal.id}
+                className="modal-petal"
+                style={{
+                  left: petal.left,
+                  animationDelay: `${petal.delay}s`
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {showPrayerModal && (
+        <div className="modal">
+          <div className="modal-content">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">Chúc một ngày thật hạnh phúc ^^ 🌟</h3>
+            <p>Mặc dù không biết điều ước của chị là gì nhưng vẫn mong nó sẽ thành sự thật!</p>
+            <p className="special-message">Chúc chị một ngày thật đặc biệt và tràn đầy yêu thương! ❤️</p>
+            <button
+              onClick={() => {
+                setShowPrayerModal(false);
+                setShowPrayerModalAlt(true); // Transition to alternate prayer modal
+                createModalEffects();
+              }}
+              className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-2 rounded-full font-semibold transition-all hover:scale-105 mt-4"
+            >
+              Tiếp Tục
+            </button>
+            {modalSparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="modal-sparkle"
+                style={{
+                  left: sparkle.left,
+                  top: sparkle.top,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+            {modalConfetti.map(piece => (
+              <div
+                key={piece.id}
+                className="modal-confetti"
+                style={{
+                  left: piece.left,
+                  '--hue': piece.hue,
+                  animationDelay: `${piece.delay}s`
+                }}
+              />
+            ))}
+            {modalStars.map(star => (
+              <div
+                key={star.id}
+                className="modal-star"
+                style={{
+                  left: star.left,
+                  animationDelay: `${star.delay}s`
+                }}
+              />
+            ))}
+            {modalPetals.map(petal => (
+              <div
+                key={petal.id}
+                className="modal-petal"
+                style={{
+                  left: petal.left,
+                  animationDelay: `${petal.delay}s`
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {showPrayerModalAlt && (
+        <div className="modal" onClick={() => { setShowPrayerModalAlt(false); setShowFinalThankYouModal(true); createModalEffects(); }}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <img src="vaituonglo.jpg" alt="Prayer Celebration" className="w-full h-48 sm:h-64 object-cover" />
+            <p>Chúc chị sinh nhật vui vẻ, và có nhiều sức khỏe, làm những điểu mới mẻ, để tạo sự khác biệt, trông thật là ác liệt, làm đươc những điều thật tuyệt, và để đối thủ không ai bắt kịp, thì em xin chúc, mong chị luôn hạnh phúc!</p>
+            <p>Từ lúc gặp chị thì bao giờ em cũng feel thông minh, tài giỏi</p>
+              <button
+              onClick={() => {
+                setShowPrayerModalAlt(false);
+                setShowFinalThankYouModal(true); // Transition to alternate prayer modal
+                createModalEffects();
+              }}
+              className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-2 rounded-full font-semibold transition-all hover:scale-105 mt-4"
+            >
+              Tiếp Tục
+            </button>
+            {modalSparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="modal-sparkle"
+                style={{
+                  left: sparkle.left,
+                  top: sparkle.top,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+            {modalConfetti.map(piece => (
+              <div
+                key={piece.id}
+                className="modal-confetti"
+                style={{
+                  left: piece.left,
+                  '--hue': piece.hue,
+                  animationDelay: `${piece.delay}s`
+                }}
+              />
+            ))}
+            {modalStars.map(star => (
+              <div
+                key={star.id}
+                className="modal-star"
+                style={{
+                  left: star.left,
+                  animationDelay: `${star.delay}s`
+                }}
+              />
+            ))}
+            {modalPetals.map(petal => (
+              <div
+                key={petal.id}
+                className="modal-petal"
+                style={{
+                  left: petal.left,
+                  animationDelay: `${petal.delay}s`
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {showFinalThankYouModal && (
+        <div className="modal">
+          <div className="final-modal-content">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4"> Gặp chị thì e thấy em như người gớt rìu xuống sông ấy ôi mất rìu! 🎂</h3>
+            <p>Đâm khuya ngồi tựa khoa bông sương sa gió lạnh trạnh lòng mà nhớ panh</p>
+            <p className="special-message">
+              Tâm sự với chị tí thì em cảm thấy rất là vui khi mà làm ra cái web này tặng chị vì kì thực mà nói thì đó h cx chả quan tâm ai và dành nhiều sự yêu thương như chị, haha cx cảm ơn chị tại đó h cx vò thích chị nên cx đã rất cố gắng làm nhiều thứ lắm, haha cảm ơn chị nhiều!!!
+            </p>
+              <button
+              onClick={() => {
+                setShowFinalThankYouModal(false);
+                setShowFinalThankYouModalAlt(true); // Transition to alternate thank-you modal
+                createModalEffects();
+              }}
+              className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-2 rounded-full font-semibold transition-all hover:scale-105 mt-4"
+            >
+              Tiếp Tục
+            </button>
+            {modalSparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="modal-sparkle"
+                style={{
+                  left: sparkle.left,
+                  top: sparkle.top,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+            {modalConfetti.map(piece => (
+              <div
+                key={piece.id}
+                className="modal-confetti"
+                style={{
+                  left: piece.left,
+                  '--hue': piece.hue,
+                  animationDelay: `${piece.delay}s`
+                }}
+              />
+            ))}
+            {modalStars.map(star => (
+              <div
+                key={star.id}
+                className="modal-star"
+                style={{
+                  left: star.left,
+                  animationDelay: `${star.delay}s`
+                }}
+              />
+            ))}
+            {modalPetals.map(petal => (
+              <div
+                key={petal.id}
+                className="modal-petal"
+                style={{
+                  left: petal.left,
+                  animationDelay: `${petal.delay}s`
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {showFinalThankYouModalAlt && (
+        <div className="modal" onClick={() => setShowFinalThankYouModalAlt(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <img src="./pa.png" alt="Final Celebration" className="w-full h-48 sm:h-64 object-cover" />
+            <p className="special-message">
+              Và có một điều hơi đặc biệt mặc dù không liên quan lắm nhưng mà sinh nhật của của thì em muốn khoe make lực lưỡng! CHÚC CHỊ P.A SINH NHẬT VUI VẺ!
+            </p>
+            {modalSparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="modal-sparkle"
+                style={{
+                  left: sparkle.left,
+                  top: sparkle.top,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+            {modalConfetti.map(piece => (
+              <div
+                key={piece.id}
+                className="modal-confetti"
+                style={{
+                  left: piece.left,
+                  '--hue': piece.hue,
+                  animationDelay: `${piece.delay}s`
+                }}
+              />
+            ))}
+            {modalStars.map(star => (
+              <div
+                key={star.id}
+                className="modal-star"
+                style={{
+                  left: star.left,
+                  animationDelay: `${star.delay}s`
+                }}
+              />
+            ))}
+            {modalPetals.map(petal => (
+              <div
+                key={petal.id}
+                className="modal-petal"
+                style={{
+                  left: petal.left,
+                  animationDelay: `${petal.delay}s`
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {isAdmin && (
+        <div className="admin-wish-view w-full max-w-md sm:max-w-lg">
+          <h3 className="text-2xl font-bold">Danh Sách Điều Ước</h3>
+          {storedWishes.length > 0 ? (
+            <ul>
+              {storedWishes.map((wishData, index) => (
+                <li key={index}>
+                  <strong>{wishData.name}</strong>: {wishData.wish} <br />
+                  <small>({formatTimestamp(wishData.timestamp)})</small>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Chưa có điều ước nào được gửi.</p>
+          )}
+        </div>
+      )}
+
+      {balloons.map(balloon => (
+        <div
+          key={balloon.id}
+          className={`balloon ${balloon.popped ? 'popped' : ''}`}
+          style={{
+            left: balloon.left,
+            backgroundImage: `url(${balloon.image})`,
+            animationDelay: `${Math.random() * 2}s`
+          }}
+          onClick={() => !balloon.popped && handleBalloonPop(balloon.id, balloon.left)}
+        />
+      ))}
+
+      {balloonConfetti.map(piece => (
+        <div
+          key={piece.id}
+          className="balloon-confetti"
+          style={{
+            left: piece.left,
+            '--hue': piece.hue,
+            '--x': `${piece.x}px`,
+            '--y': `${piece.y}px`,
+            animationDelay: `${piece.delay}s`
+          }}
+        />
+      ))}
+
+      <CakeCutting setConfetti={setConfetti} />
+    </div>
+  );
+};
+
+ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
